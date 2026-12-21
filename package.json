@@ -1,0 +1,23 @@
+{
+  "name": "nightshift-target",
+  "version": "1.0.0",
+  "description": "Sandbox TypeScript utility library for Night Shift autonomous maintenance",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "utils",
+    "typescript",
+    "vitest",
+    "sandbox"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.4"
+  }
+}
