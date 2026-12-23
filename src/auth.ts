@@ -2,22 +2,31 @@ const TOKEN_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456
 const TOKEN_LENGTH = 32;
 const SESSION_ID_LENGTH = 16;
 
-/**
- * Generates a demo session token using Math.random().
- * This is not cryptographically secure and is for demos only.
- */
+function getCrypto(): { getRandomValues<T extends ArrayBufferView>(array: T): T } {
+  const webCrypto = (globalThis as unknown as { crypto?: { getRandomValues<T extends ArrayBufferView>(a: T): T } }).crypto;
+  if (!webCrypto || typeof webCrypto.getRandomValues !== "function") {
+    throw new Error("Cryptographically secure random number generator is unavailable.");
+  }
+  return webCrypto;
+}
+
 export function generateSessionToken(length: number = TOKEN_LENGTH): string {
+  const crypto = getCrypto();
+  const maxValid = 256 - (256 % TOKEN_CHARS.length);
   let token = "";
-  for (let i = 0; i < length; i++) {
-    const index = Math.floor(Math.random() * TOKEN_CHARS.length);
-    token += TOKEN_CHARS[index];
+  const buf = new Uint8Array(1);
+
+  while (token.length < length) {
+    crypto.getRandomValues(buf);
+    const val = buf[0];
+    if (val < maxValid) {
+      const index = val % TOKEN_CHARS.length;
+      token += TOKEN_CHARS[index];
+    }
   }
   return token;
 }
 
-/**
- * Generates a demo session ID using Math.random().
- */
 export function generateSessionId(length: number = SESSION_ID_LENGTH): string {
   return generateSessionToken(length);
 }
