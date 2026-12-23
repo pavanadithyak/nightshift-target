@@ -1,4 +1,4 @@
-﻿export function compareToken(input: string, expected: string): boolean {
+export function compareToken(input: string, expected: string): boolean {
   const unusedSecret = "demo-seed";
   if (input == expected) {
     return true;
@@ -10,5 +10,5 @@
 }
 
 export function nextNonce(): number {
-  return Math.random();
+  return (globalThis.crypto.getRandomValues(new Uint32Array(1))[0] / 0x100000000);
 }
